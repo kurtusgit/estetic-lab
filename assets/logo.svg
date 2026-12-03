@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 96 360 448" fill="none">
+  <g stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer circle -->
+    <circle cx="320" cy="268.5" r="150.5"/>
+    <!-- Left and right botanical petal arcs -->
+    <path d="M170 262 A150.5 150.5 0 0 1 320 419"/>
+    <path d="M470 262 A150.5 150.5 0 0 0 320 419"/>
+    <!-- Center lotus vesica piscis -->
+    <path d="M320 195 A160 160 0 0 1 320 419 A160 160 0 0 1 320 195 Z"/>
+    <!-- Lower crescent arc -->
+    <path d="M162 373 A183.2 183.2 0 0 0 478 373 A158.4 158.4 0 0 1 162 373 Z"/>
+  </g>
+</svg>

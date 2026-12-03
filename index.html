@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estetic Lab — Клиника осознанной косметологии</title>
+  <meta name="description" content="Estetic Lab — клиника осознанной косметологии в Геленджике. ZO Skin Health, Valmont, Belotero, SMAS-лифтинг, авторские массажи. 5.0 на Яндекс.Картах." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css?v=22" />
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  </script>
+</head>
+<body>
+  <!-- Hidden Reusable SVG Symbols -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <symbol id="el-logo" viewBox="140 96 360 448">
+        <g fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="320" cy="268.5" r="150.5" />
+          <path d="M170 262 A150.5 150.5 0 0 1 320 419" />
+          <path d="M470 262 A150.5 150.5 0 0 0 320 419" />
+          <path d="M320 195 A160 160 0 0 1 320 419 A160 160 0 0 1 320 195 Z" />
+          <path d="M162 373 A183.2 183.2 0 0 0 478 373 A158.4 158.4 0 0 1 162 373 Z" />
+        </g>
+      </symbol>
+
+      <symbol id="el-placeholder" viewBox="0 0 48 48">
+        <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+          <circle cx="24" cy="24" r="16" />
+          <line x1="12.7" y1="35.3" x2="35.3" y2="12.7" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Floating Liquid Glass Navbar -->
+  <header class="nav-shell" id="header">
+    <div class="nav-pill glass glass--dark">
+      <a href="#top" class="nav-brand" aria-label="Estetic Lab">
+        <span class="nav-brand__mark">
+          <svg class="logo-svg" width="22" height="27"><use href="#el-logo" /></svg>
+        </span>
+        <span class="nav-brand__name">Estetic Lab</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#directions">Направления</a>
+        <a href="#price">Прайс</a>
+        <a href="#space">Клиника</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="pill-btn pill-btn--light" data-open-booking>Записаться</button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Liquid Glass Drawer -->
+  <div class="drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer__card glass glass--dark">
+      <nav class="drawer__nav">
+        <a href="#directions">Направления</a>
+        <a href="#price">Прайс</a>
+        <a href="#space">Клиника</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="drawer__bottom">
+        <a href="tel:+79898071010" class="drawer__phone">+7 (989) 807-10-10</a>
+        <button type="button" class="pill-btn pill-btn--light pill-btn--full" data-open-booking>Записаться</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO — Centered Vector Brand Face + Authentic VK Sage & Pattern
+         ==================================================================== -->
+    <section class="hero" data-nav-theme="dark">
+      <div class="hero__ambient" aria-hidden="true">
+        <div class="hero__silk"></div>
+        <div class="hero__geometry"></div>
+      </div>
+
+      <div class="container hero__center" id="heroCenter">
+        <!-- 1:1 Pure Vector Brand Emblem with Silky Open-Arc SVG Stroke Draw -->
+        <svg class="logo-svg hero__logo" viewBox="140 96 360 448" fill="none" aria-label="Логотип Estetic Lab">
+          <g stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+            <circle class="logo-draw logo-draw--circle" pathLength="100" cx="320" cy="268.5" r="150.5" />
+            <path class="logo-draw logo-draw--wing" pathLength="100" d="M170 262 A150.5 150.5 0 0 1 320 419" />
+            <path class="logo-draw logo-draw--wing" pathLength="100" d="M470 262 A150.5 150.5 0 0 0 320 419" />
+            <path class="logo-draw logo-draw--petal" pathLength="100" d="M320 195 A160 160 0 0 0 320 419" />
+            <path class="logo-draw logo-draw--petal" pathLength="100" d="M320 195 A160 160 0 0 1 320 419" />
+            <path class="logo-draw logo-draw--crescent-in" pathLength="100" d="M162 373 A183.2 183.2 0 0 0 478 373" />
+            <path class="logo-draw logo-draw--crescent-out" pathLength="100" d="M162 373 A158.4 158.4 0 0 0 478 373" />
+          </g>
+        </svg>
+
+        <h1 class="hero__wordmark hero-enter hero-enter--1">Estetic Lab</h1>
+        <p class="hero__tagline hero-enter hero-enter--2">Клиника осознанной косметологии</p>
+
+        <div class="hero__actions hero-enter hero-enter--3">
+          <button type="button" class="pill-btn pill-btn--light pill-btn--lg" data-open-booking>
+            Записаться
+          </button>
+          <a href="#price" class="pill-btn pill-btn--glass pill-btn--lg">
+            Прайс
+          </a>
+        </div>
+
+        <div class="hero__dock glass glass--dark hero-enter hero-enter--4">
+          <div class="dock-item">
+            <span class="dock-item__val">5.0</span>
+            <span class="dock-item__key">63 отзыва</span>
+          </div>
+          <span class="dock-sep" aria-hidden="true"></span>
+          <div class="dock-item">
+            <span class="dock-item__val">100%</span>
+            <span class="dock-item__key">Медлицензия</span>
+          </div>
+          <span class="dock-sep" aria-hidden="true"></span>
+          <div class="dock-item">
+            <span class="dock-item__val">Геленджик</span>
+            <span class="dock-item__key">Толстый Мыс</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apple-style Scroll-Scrubbed Manifesto -->
+    <section class="manifesto" id="manifesto">
+      <div class="container">
+        <p class="manifesto__text" id="manifestoText" data-scrub-words>
+          Осознанная косметология. Медицинская точность, мировые протоколы и бережный уход — без лишнего.
+        </p>
+      </div>
+    </section>
+
+    <!-- Minimal Brands Strip -->
+    <section class="brands" aria-label="Бренды клиники">
+      <div class="container brands__row">
+        <span>ZO Skin Health</span>
+        <span>Valmont</span>
+        <span>Belotero</span>
+        <span>Bellarti</span>
+        <span>Profhilo</span>
+        <span>Cortexil</span>
+        <span>Mesopharm</span>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DIRECTIONS — Apple AirPods Pro 3 Centered Stage Carousel
+         ==================================================================== -->
+    <section class="section section--overflow" id="directions">
+      <div class="container">
+        <div class="sec-head reveal-title">
+          <span class="kicker">Направления</span>
+          <h2 class="sec-title">Эстетика без лишнего</h2>
+        </div>
+      </div>
+
+      <div class="ap-viewport reveal" id="apViewport">
+        <div class="ap-track" id="apTrack">
+          <article class="ap-slide is-active" data-slide="0" data-category="care">
+            <div class="ap-slide__copy">
+              <h3 class="ap-slide__title">Уходы и чистки ZO Skin Health.</h3>
+              <p class="ap-slide__text">Атравматичное очищение, протоколы Obagi и пилинги PRX-T33 для ровного тона и сияния.</p>
+              <div class="ap-slide__foot">
+                <span class="ap-price">от 2 000 ₽</span>
+                <button type="button" class="text-link" data-jump-category="care">Смотреть в прайсе →</button>
+              </div>
+            </div>
+            <div class="ap-slide__media">
+              <img src="assets/images/microcurrent.jpg" alt="Уходовая процедура ZO Skin Health в Estetic Lab" class="ap-slide__img" style="object-position: center 20%;" />
+            </div>
+          </article>
+
+          <article class="ap-slide" data-slide="1" data-category="hardware">
+            <div class="ap-slide__copy">
+              <h3 class="ap-slide__title">Аппаратное омоложение.</h3>
+              <p class="ap-slide__text">SMAS-лифтинг, микроигольчатый RF, GeneO+ и микротоки без длительной реабилитации.</p>
+              <div class="ap-slide__foot">
+                <span class="ap-price">от 1 700 ₽</span>
+                <button type="button" class="text-link" data-jump-category="hardware">Смотреть в прайсе →</button>
+              </div>
+            </div>
+            <div class="ap-slide__media">
+              <img src="assets/images/handpieces.jpg" alt="Аппаратные манипулы в клинике Estetic Lab" class="ap-slide__img" style="object-position: center 42%;" loading="lazy" />
+            </div>
+          </article>
+
+          <article class="ap-slide" data-slide="2" data-category="injections">
+            <div class="ap-slide__copy">
+              <h3 class="ap-slide__title">Инъекционная косметология.</h3>
+              <p class="ap-slide__text">Биоревитализация Belotero и Bellarti Double Shine, PRP и контурная пластика.</p>
+              <div class="ap-slide__foot">
+                <span class="ap-price">от 3 500 ₽</span>
+                <button type="button" class="text-link" data-jump-category="injections">Смотреть в прайсе →</button>
+              </div>
+            </div>
+            <div class="ap-slide__media">
+              <img src="assets/images/founder-zo-clean.jpg" alt="Врач-косметолог Estetic Lab с линейкой ZO Skin Health" class="ap-slide__img" style="object-position: center 18%;" loading="lazy" />
+            </div>
+          </article>
+
+          <article class="ap-slide" data-slide="3" data-category="body">
+            <div class="ap-slide__copy">
+              <h3 class="ap-slide__title">Тело и коррекция фигуры.</h3>
+              <p class="ap-slide__text">Прессотерапия, аппаратное моделирование, липоскульптура и восстановительный массаж.</p>
+              <div class="ap-slide__foot">
+                <span class="ap-price">от 1 000 ₽</span>
+                <button type="button" class="text-link" data-jump-category="body">Смотреть в прайсе →</button>
+              </div>
+            </div>
+            <div class="ap-slide__media">
+              <img src="assets/images/massage-3.jpg" alt="Восстановительный массаж и телесная терапия в Estetic Lab" class="ap-slide__img" style="object-position: center 45%;" loading="lazy" />
+            </div>
+          </article>
+
+          <article class="ap-slide" data-slide="4" data-category="care">
+            <div class="ap-slide__copy">
+              <h3 class="ap-slide__title">Сертификаты и уход ZO.</h3>
+              <p class="ap-slide__text">Подарочные сертификаты на любую сумму и индивидуальный подбор оригинального домашнего ухода.</p>
+              <div class="ap-slide__foot">
+                <span class="ap-price">В наличии</span>
+                <button type="button" class="text-link" data-open-booking data-service="Подарочный сертификат">Оформить →</button>
+              </div>
+            </div>
+            <div class="ap-slide__media">
+              <img src="assets/images/team-warm.jpg" alt="Специалисты Estetic Lab с фирменным подарочным сертификатом" class="ap-slide__img" style="object-position: center 20%;" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Apple AirPods Pro 3 Centered Liquid Glass Dots + Play/Pause Control -->
+      <div class="ap-controls reveal" aria-label="Управление слайдами">
+        <div class="ap-dots glass glass--light" id="apDots" role="tablist"></div>
+        <button type="button" class="ap-play glass glass--light is-paused" id="apPlayBtn" aria-label="Воспроизвести">
+          <svg class="ap-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>
+          <svg class="ap-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.4 1.8.9l11.1-7.2c.7-.4.7-1.4 0-1.8L8.8 3.9C8 3.4 7 3.9 7 4.8z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PRICE LIST — Apple Tech Specs + Sliding iOS Liquid Glass Pill
+         ==================================================================== -->
+    <section class="section section--soft" id="price">
+      <div class="container">
+        <div class="sec-head reveal-title">
+          <h2 class="sec-title">Прайс</h2>
+        </div>
+
+        <div class="seg-wrap reveal">
+          <div class="seg-bar glass glass--light" id="priceTabs" role="tablist" aria-label="Категории прайса"></div>
+        </div>
+
+        <div class="price-sheet glass glass--light reveal">
+          <div class="price-list" id="priceList" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CLINIC SPACE — Unified Brand Sage (#525F4F) Asymmetric Editorial Split
+         ==================================================================== -->
+    <section class="section section--sage" id="space" data-nav-theme="dark">
+      <div class="hero__ambient" aria-hidden="true">
+        <div class="hero__silk"></div>
+        <div class="hero__geometry hero__geometry--soft"></div>
+      </div>
+
+      <div class="container space-inner">
+        <div class="space-layout">
+          <div class="space-copy">
+            <div class="reveal-title">
+              <span class="kicker kicker--light">Пространство</span>
+              <h2 class="sec-title sec-title--light">Тишина, свет и&nbsp;медицина</h2>
+            </div>
+
+            <div class="specs-list reveal">
+              <div class="spec-row">
+                <span class="spec-row__title">Лицензия</span>
+                <span class="spec-row__sub">Медицинская клиника</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-row__title">ZO Skin Health</span>
+                <span class="spec-row__sub">Оригинальный уход</span>
+              </div>
+              <button type="button" class="spec-row spec-row--btn" data-open-booking data-service="Подарочный сертификат">
+                <span class="spec-row__title">Сертификаты ↗</span>
+                <span class="spec-row__sub">В клинике и онлайн</span>
+              </button>
+              <div class="spec-row">
+                <span class="spec-row__title">Комфорт</span>
+                <span class="spec-row__sub">Парковка · Wi-Fi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-stagger reveal">
+            <figure class="space-card space-card--primary glass glass--dark">
+              <img src="assets/images/lounge.jpg" alt="Светлая зона отдыха Estetic Lab с панорамными окнами и изумрудными креслами" class="space-card__img" style="object-position: center 62%;" loading="lazy" />
+              <figcaption class="space-tag glass glass--dark">Зона отдыха</figcaption>
+            </figure>
+
+            <figure class="space-card space-card--secondary glass glass--dark">
+              <img src="assets/images/cabinet.jpg" alt="Светлый кабинет эстетической медицины Estetic Lab" class="space-card__img" style="object-position: center 65%;" loading="lazy" />
+              <figcaption class="space-tag glass glass--dark">Кабинет</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         REVIEWS — Apple Big 5.0 Metric + Editorial Quote Spotlight
+         ==================================================================== -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="spotlight-grid">
+          <div class="spotlight-metric reveal-title">
+            <span class="kicker">Рейтинг</span>
+            <div class="big-score">5.0</div>
+            <p class="big-score__meta">87 оценок · 63 отзыва</p>
+            <a href="https://yandex.ru/maps/org/estetic_lab/105214255066/?ll=38.059121%2C44.548500&z=14" target="_blank" rel="noopener noreferrer" class="text-link">
+              Яндекс.Карты ↗
+            </a>
+          </div>
+
+          <div class="spotlight-quote reveal">
+            <blockquote class="quote-body" id="quoteText"></blockquote>
+            <div class="quote-footer">
+              <div class="quote-author" id="quoteAuthor"></div>
+              <div class="quote-nav">
+                <span class="quote-counter" id="quoteCounter">01 / 04</span>
+                <button type="button" class="circle-btn glass glass--light" id="quotePrev" aria-label="Предыдущий отзыв">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button" class="circle-btn glass glass--light" id="quoteNext" aria-label="Следующий отзыв">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACTS — Calm Minimal Architecture
+         ==================================================================== -->
+    <section class="section section--soft" id="contacts">
+      <div class="container">
+        <div class="contacts-grid reveal">
+          <div class="contact-card glass glass--light">
+            <div>
+              <span class="kicker">Контакты</span>
+              <h2 class="sec-title">Геленджик</h2>
+            </div>
+
+            <div class="contact-meta">
+              <div class="contact-line">
+                <span>Адрес</span>
+                <strong>Крымская ул., 22, корп. 4</strong>
+              </div>
+              <div class="contact-line">
+                <span>График</span>
+                <strong>Пн–Пт 10:00–20:00 · Сб 12:00–18:00</strong>
+              </div>
+              <div class="contact-line">
+                <span>Телефон</span>
+                <a href="tel:+79898071010" class="contact-tel">+7 (989) 807-10-10</a>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a href="https://wa.me/+79898071010?text=%D0%9E%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5+%D0%B8%D0%B7+%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81+%D0%9A%D0%B0%D1%80%D1%82%0A%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!+%D0%9C%D0%B5%D0%BD%D1%8F+%D0%B7%D0%B0%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D0%BE%D0%B2%D0%B0%D0%BB%D0%BE+%D0%B2%D0%B0%D1%88%D0%B5+%D0%BF%D1%80%D0%B5%D0%B4%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--sage">WhatsApp</a>
+              <a href="https://t.me/estetic_lab" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--outline">Telegram</a>
+              <a href="https://vk.ru/esteticlab_gel" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--outline">VK</a>
+            </div>
+          </div>
+
+          <div class="map-card glass glass--light">
+            <div id="esteticMap" class="map-canvas" aria-label="Интерактивная карта: Геленджик, Крымская ул., 22, корп. 4"></div>
+            <a href="https://yandex.ru/maps/org/estetic_lab/105214255066/?ll=38.059121%2C44.548500&z=14" target="_blank" rel="noopener noreferrer" class="map-pill glass glass--light">
+              Открыть в Яндекс.Картах ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- High-Contrast Mandatory Medical Disclaimer Band -->
+  <section class="legal-band" aria-label="Предупреждение о противопоказаниях">
+    <div class="container">
+      <p class="legal-band__text">Имеются противопоказания. Необходима консультация специалиста.</p>
+    </div>
+  </section>
+
+  <!-- Minimal Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <svg class="logo-svg" width="20" height="25"><use href="#el-logo" /></svg>
+        <span>Estetic Lab</span>
+      </div>
+      <span class="footer__copy">Геленджик · Крымская ул., 22, корп. 4</span>
+    </div>
+  </footer>
+
+  <!-- Liquid Glass Booking Modal -->
+  <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" aria-hidden="true">
+    <div class="modal__backdrop" data-close-booking></div>
+    <div class="modal__dialog glass glass--modal">
+      <button type="button" class="modal__close" data-close-booking aria-label="Закрыть">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+
+      <div class="modal__top">
+        <svg class="logo-svg" width="26" height="32"><use href="#el-logo" /></svg>
+        <h3 id="bookingTitle">Запись</h3>
+      </div>
+
+      <form class="booking-form" id="bookingForm">
+        <input type="text" id="bookingName" placeholder="Имя" autocomplete="name" />
+        <input type="text" id="bookingService" placeholder="Процедура" />
+        <input type="text" id="bookingTime" placeholder="Удобное время" />
+        <button type="submit" class="pill-btn pill-btn--sage pill-btn--full">Написать в WhatsApp</button>
+        <div class="booking-form__row">
+          <a href="https://t.me/estetic_lab" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--outline pill-btn--full">Telegram</a>
+          <a href="tel:+79898071010" class="pill-btn pill-btn--outline pill-btn--full">Позвонить</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data.js?v=16"></script>
+  <script src="app.js?v=22"></script>
+</body>
+</html>
